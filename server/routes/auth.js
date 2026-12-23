@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const { register, login, verifyOTP, me, logout } = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+const rateLimit = require('../middleware/rateLimit');
+const credentials = rateLimit(20, 15 * 60 * 1000);
+router.post('/register', credentials, register);
+router.post('/login', credentials, login);
+router.post('/verify-otp', rateLimit(30, 15 * 60 * 1000), verifyOTP);
+router.get('/me', protect, me);
+router.post('/logout', protect, logout);
+module.exports = router;

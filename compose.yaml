@@ -1,0 +1,11 @@
+# Local-only development replica set. Never use as production database.
+services:
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - eventora_safe_dev:/data/db
+volumes:
+  eventora_safe_dev:

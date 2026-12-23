@@ -1,0 +1,11 @@
+const router = require('express').Router();
+const { bookEvent, confirmBooking, getMyBookings, cancelBooking, sendBookingOTP, retryEmail } = require('../controllers/bookingController');
+const { protect, admin, regularUser } = require('../middleware/auth');
+const rateLimit = require('../middleware/rateLimit');
+router.post('/send-otp', protect, regularUser, rateLimit(10, 15 * 60 * 1000), sendBookingOTP);
+router.post('/', protect, regularUser, rateLimit(30, 15 * 60 * 1000), bookEvent);
+router.put('/:id/confirm', protect, admin, confirmBooking);
+router.post('/:id/retry-email', protect, admin, retryEmail);
+router.get('/my', protect, getMyBookings);
+router.delete('/:id', protect, cancelBooking);
+module.exports = router;
